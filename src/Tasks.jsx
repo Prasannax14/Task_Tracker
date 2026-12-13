@@ -19,27 +19,28 @@ import {
   X,
 } from 'lucide-react'
 import { supabase } from './supabase'
+import ThemeToggle from './ThemeToggle.jsx'
 
 const NEXT = { todo: 'doing', doing: 'done', done: 'todo' }
 const LABEL = { all: 'All', todo: 'To do', doing: 'Doing', done: 'Done' }
 
 const STATUS_STYLE = {
   todo: {
-    badge: 'bg-blue-50/90 text-blue-700 ring-blue-200',
-    iconBtn: 'border-blue-300 bg-blue-50 text-blue-600 hover:bg-blue-100',
-    cardAccent: 'border-l-4 border-l-blue-500',
+    badge: 'bg-blue-50/90 text-blue-700 ring-blue-200 dark:bg-blue-950/70 dark:text-blue-300 dark:ring-blue-800',
+    iconBtn: 'border-blue-300 bg-blue-50 text-blue-600 hover:bg-blue-100 dark:border-blue-700 dark:bg-blue-950/70 dark:text-blue-300 dark:hover:bg-blue-900/80',
+    cardAccent: 'border-l-4 border-l-blue-500 dark:border-l-blue-400',
     Icon: Circle,
   },
   doing: {
-    badge: 'bg-amber-50/90 text-amber-700 ring-amber-200',
-    iconBtn: 'border-amber-300 bg-amber-50 text-amber-600 hover:bg-amber-100',
-    cardAccent: 'border-l-4 border-l-amber-500',
+    badge: 'bg-amber-50/90 text-amber-700 ring-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:ring-amber-800',
+    iconBtn: 'border-amber-300 bg-amber-50 text-amber-600 hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/70 dark:text-amber-300 dark:hover:bg-amber-900/80',
+    cardAccent: 'border-l-4 border-l-amber-500 dark:border-l-amber-400',
     Icon: Clock,
   },
   done: {
-    badge: 'bg-green-50/90 text-green-700 ring-green-200',
-    iconBtn: 'border-green-300 bg-green-50 text-green-600 hover:bg-green-100',
-    cardAccent: 'border-l-4 border-l-green-500',
+    badge: 'bg-green-50/90 text-green-700 ring-green-200 dark:bg-green-950/70 dark:text-green-300 dark:ring-green-800',
+    iconBtn: 'border-green-300 bg-green-50 text-green-600 hover:bg-green-100 dark:border-green-700 dark:bg-green-950/70 dark:text-green-300 dark:hover:bg-green-900/80',
+    cardAccent: 'border-l-4 border-l-green-500 dark:border-l-green-400',
     Icon: CheckCircle2,
   },
 }
@@ -56,25 +57,25 @@ const EMPTY_STATE = {
     Icon: ClipboardList,
     title: 'No tasks yet',
     subtitle: 'Add your first task above to get started.',
-    tone: 'bg-blue-50 text-blue-600',
+    tone: 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-300',
   },
   todo: {
     Icon: Circle,
     title: 'Nothing to do',
     subtitle: 'You are all caught up on To do tasks.',
-    tone: 'bg-blue-50 text-blue-600',
+    tone: 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-300',
   },
   doing: {
     Icon: Clock,
     title: 'Nothing in progress',
     subtitle: 'Mark a task as Doing when you start working on it.',
-    tone: 'bg-amber-50 text-amber-600',
+    tone: 'bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-300',
   },
   done: {
     Icon: CheckCircle2,
     title: 'No completed tasks yet',
     subtitle: 'Finish a task and it will show up here.',
-    tone: 'bg-green-50 text-green-600',
+    tone: 'bg-green-50 text-green-600 dark:bg-green-950/70 dark:text-green-300',
   },
 }
 
@@ -235,7 +236,7 @@ export default function Tasks() {
   return (
     <>
       <header
-        className="animate-fade-up relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 p-5 text-white shadow-lg sm:p-6"
+        className="animate-fade-up relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 p-5 text-white shadow-lg dark:from-blue-900 dark:via-indigo-900 dark:to-violet-950 sm:p-6"
         style={{ animationDelay: '0ms' }}
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -272,7 +273,7 @@ export default function Tasks() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <div
               className="relative flex size-16 shrink-0 items-center justify-center"
               role="progressbar"
@@ -312,13 +313,15 @@ export default function Tasks() {
               </span>
             </div>
 
+            <ThemeToggle />
+
             <button
               type="button"
               onClick={() => supabase.auth.signOut()}
               className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-white/25 active:scale-95 focus-visible:outline-white"
             >
               <LogOut className="size-4" aria-hidden="true" />
-              Sign out
+              <span className="hidden sm:inline">Sign out</span>
             </button>
           </div>
         </div>
@@ -326,7 +329,7 @@ export default function Tasks() {
 
       <form
         onSubmit={add}
-        className="animate-fade-up flex flex-col gap-2 rounded-2xl border border-white/60 bg-white/70 p-3.5 shadow-sm ring-1 ring-ink/10 backdrop-blur-md sm:flex-row sm:flex-wrap sm:items-center"
+        className="animate-fade-up flex flex-col gap-2 rounded-2xl border border-white/60 bg-white/70 p-3.5 shadow-sm ring-1 ring-ink/10 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75 dark:ring-white/10 sm:flex-row sm:flex-wrap sm:items-center"
         style={{ animationDelay: '80ms' }}
       >
         <input
@@ -362,7 +365,7 @@ export default function Tasks() {
         {pillStyle && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute rounded-full bg-ink shadow-xs transition-all duration-200 ease-out"
+            className="pointer-events-none absolute rounded-full bg-ink shadow-xs transition-all duration-200 ease-out dark:bg-blue-600"
             style={pillStyle}
           />
         )}
@@ -379,7 +382,7 @@ export default function Tasks() {
               className={`relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors active:scale-95 ${
                 isSelected
                   ? 'text-white'
-                  : 'border border-white/60 bg-white/70 text-ink/80 ring-1 ring-ink/10 backdrop-blur-sm hover:bg-white/90'
+                  : 'border border-white/60 bg-white/70 text-ink/80 ring-1 ring-ink/10 backdrop-blur-sm hover:bg-white/90 dark:border-slate-700 dark:bg-slate-800/75 dark:text-slate-200 dark:ring-white/10 dark:hover:bg-slate-800'
               }`}
             >
               <FilterIcon className="size-3.5" aria-hidden="true" />
@@ -387,7 +390,7 @@ export default function Tasks() {
               <span
                 key={counts[key]}
                 className={`animate-count-pop rounded-full px-1.5 py-0.5 text-xs font-semibold leading-none ${
-                  isSelected ? 'bg-white/20 text-white' : 'bg-ink/8 text-ink/70'
+                  isSelected ? 'bg-white/20 text-white' : 'bg-ink/8 text-ink/70 dark:bg-slate-700 dark:text-slate-200'
                 }`}
               >
                 {counts[key]}
@@ -399,23 +402,23 @@ export default function Tasks() {
 
       <section className="animate-fade-up" style={{ animationDelay: '240ms' }}>
         {error && (
-          <p role="alert" className="mb-4 flex items-center gap-2 rounded-xl bg-red-50/95 px-4 py-3 text-sm font-medium text-alert ring-1 ring-alert/20 backdrop-blur-sm">
+          <p role="alert" className="mb-4 flex items-center gap-2 rounded-xl bg-red-50/95 px-4 py-3 text-sm font-medium text-alert ring-1 ring-alert/20 backdrop-blur-sm dark:bg-red-950/75 dark:text-red-300 dark:ring-red-800/60">
             <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
             {error}
           </p>
         )}
         {!tasks && !error && (
-          <p role="status" className="rounded-2xl border border-white/60 bg-white/65 p-6 text-center text-ink/70 backdrop-blur-md">
+          <p role="status" className="rounded-2xl border border-white/60 bg-white/65 p-6 text-center text-ink/70 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75 dark:text-slate-300">
             Loading tasks…
           </p>
         )}
         {tasks && !visible.length && (
-          <div className="flex flex-col items-center rounded-2xl border border-white/60 bg-white/70 px-6 py-10 text-center shadow-sm ring-1 ring-ink/10 backdrop-blur-md">
+          <div className="flex flex-col items-center rounded-2xl border border-white/60 bg-white/70 px-6 py-10 text-center shadow-sm ring-1 ring-ink/10 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75 dark:ring-white/10">
             <div className={`animate-float mb-3 flex size-14 items-center justify-center rounded-2xl ${empty.tone}`}>
               <EmptyIcon className="size-7" aria-hidden="true" />
             </div>
-            <p className="text-base font-semibold text-ink">{empty.title}</p>
-            <p className="mt-1 text-sm text-ink/65">{empty.subtitle}</p>
+            <p className="text-base font-semibold text-ink dark:text-slate-100">{empty.title}</p>
+            <p className="mt-1 text-sm text-ink/65 dark:text-slate-400">{empty.subtitle}</p>
           </div>
         )}
 
@@ -430,7 +433,7 @@ export default function Tasks() {
             return (
               <li
                 key={t.id}
-                className={`flex items-start gap-3 rounded-2xl border border-white/60 bg-white/75 p-4 shadow-sm ring-1 ring-ink/10 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-md ${style.cardAccent} ${
+                className={`flex items-start gap-3 rounded-2xl border border-white/60 bg-white/75 p-4 shadow-sm ring-1 ring-ink/10 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-md dark:border-white/10 dark:bg-slate-900/75 dark:ring-white/10 dark:hover:bg-slate-900/90 ${style.cardAccent} ${
                   isDeleting ? 'animate-task-out pointer-events-none' : 'animate-task-in'
                 }`}
               >
@@ -476,7 +479,7 @@ export default function Tasks() {
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-ink/25 px-3 py-1.5 text-sm transition hover:bg-white active:scale-95"
+                        className="inline-flex items-center gap-1 rounded-lg border border-ink/25 px-3 py-1.5 text-sm transition hover:bg-white active:scale-95 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                       >
                         <X className="size-3.5" aria-hidden="true" />
                         Cancel
@@ -487,7 +490,7 @@ export default function Tasks() {
                   <>
                     <div className="min-w-0 flex-1 break-words">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className={`font-medium ${t.status === 'done' ? 'text-ink/50 line-through' : 'text-ink'}`}>
+                        <span className={`font-medium ${t.status === 'done' ? 'text-ink/50 line-through dark:text-slate-500' : 'text-ink dark:text-slate-100'}`}>
                           {t.title}
                         </span>
                         <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ${style.badge}`}>
@@ -495,7 +498,7 @@ export default function Tasks() {
                         </span>
                       </div>
                       {t.due_date && (
-                        <p className={`mt-1 inline-flex items-center gap-1.5 text-sm ${isOverdue ? 'font-semibold text-alert' : 'text-ink/60'}`}>
+                        <p className={`mt-1 inline-flex items-center gap-1.5 text-sm ${isOverdue ? 'font-semibold text-alert dark:text-red-400' : 'text-ink/60 dark:text-slate-400'}`}>
                           {isOverdue ? (
                             <AlertTriangle className="size-3.5 shrink-0" aria-hidden="true" />
                           ) : (
@@ -511,7 +514,7 @@ export default function Tasks() {
                         disabled={busy}
                         onClick={() => startEdit(t)}
                         aria-label={`Edit ${t.title}`}
-                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm text-ink/70 transition hover:bg-blue-50 hover:text-blue-700 active:scale-95 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm text-ink/70 transition hover:bg-blue-50 hover:text-blue-700 active:scale-95 disabled:opacity-50 dark:text-slate-300 dark:hover:bg-blue-950/70 dark:hover:text-blue-300"
                       >
                         <Pencil className="size-3.5" aria-hidden="true" />
                         <span className="hidden sm:inline">Edit</span>
@@ -521,7 +524,7 @@ export default function Tasks() {
                         disabled={busy}
                         onClick={() => remove(t.id)}
                         aria-label={`Delete ${t.title}`}
-                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm text-ink/60 transition hover:bg-red-50 hover:text-alert active:scale-95 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm text-ink/60 transition hover:bg-red-50 hover:text-alert active:scale-95 disabled:opacity-50 dark:text-slate-400 dark:hover:bg-red-950/70 dark:hover:text-red-300"
                       >
                         <Trash2 className="size-3.5" aria-hidden="true" />
                         <span className="hidden sm:inline">Delete</span>

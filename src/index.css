@@ -1,11 +1,21 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
   --color-paper: #eef2f7;
   --color-ink: #16233f;
   --color-cobalt: #2749d6;
   --color-alert: #b4232f;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
 }
 
 @keyframes gradient-shift {
@@ -163,15 +173,15 @@
 }
 
 body {
-  @apply min-h-screen font-sans text-ink antialiased;
+  @apply min-h-screen font-sans text-ink antialiased dark:text-slate-100;
 }
 
 input {
-  @apply rounded-lg border border-ink/20 bg-white/90 px-3 py-2 text-ink shadow-2xs transition focus:border-cobalt focus:bg-white;
+  @apply rounded-lg border border-ink/20 bg-white/90 px-3 py-2 text-ink shadow-2xs transition focus:border-cobalt focus:bg-white dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-blue-400 dark:focus:bg-slate-800;
 }
 
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-cobalt;
+  @apply outline-2 outline-offset-2 outline-cobalt dark:outline-blue-400;
 }
 
 @media (prefers-reduced-motion: reduce) {

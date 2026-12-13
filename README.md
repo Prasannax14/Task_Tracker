@@ -1,12 +1,15 @@
 # Task tracker (React + Tailwind + Supabase)
 
-A personal task tracker built with React, Vite, Tailwind CSS v4, `lucide-react`, and Supabase (Auth + Postgres with Row-Level Security).
+**Live demo:** https://task-tracker-sandy-six.vercel.app
+
+A personal task tracker built with React, Vite, Tailwind CSS v4, `lucide-react`, and Supabase (Auth + Postgres with Row-Level Security), with system-aware dark mode and a persistent theme toggle.
 
 ## Features
 - Email and password sign up, sign in, and sign out
 - Add, edit, and delete tasks with a title and optional due date
-- Status workflow (`To do`, `Doing`, `Done`) with colour-coded cards, filter counts, and a smooth progress bar
+- Status workflow (`To do`, `Doing`, `Done`) with colour-coded cards, filter counts, and a circular progress ring
 - Overdue task highlighting with warning icons
+- Light and dark mode (follows system preference on first visit, saved in `localStorage`)
 - Loading, empty, and error states; keyboard-accessible and mobile-friendly; respects `prefers-reduced-motion`
 
 ## 1. Supabase setup

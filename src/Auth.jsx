@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ListTodo, Loader2, Lock, LogIn, Mail, UserPlus } from 'lucide-react'
 import { supabase } from './supabase'
+import ThemeToggle from './ThemeToggle.jsx'
 
 export default function Auth() {
   const [isNew, setIsNew] = useState(false)
@@ -21,11 +22,14 @@ export default function Auth() {
   }
 
   return (
-    <section className="animate-fade-up overflow-hidden rounded-2xl border border-white/60 bg-white/75 shadow-lg ring-1 ring-ink/10 backdrop-blur-md">
-      <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-6 py-6 text-white">
-        <div className="flex items-center gap-2.5">
-          <ListTodo className="size-7 shrink-0" aria-hidden="true" />
-          <h1 className="text-3xl font-extrabold tracking-tight">Task tracker</h1>
+    <section className="animate-fade-up overflow-hidden rounded-2xl border border-white/60 bg-white/75 shadow-lg ring-1 ring-ink/10 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75 dark:ring-white/10">
+      <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-6 py-6 text-white dark:from-blue-900 dark:via-indigo-900 dark:to-violet-950">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <ListTodo className="size-7 shrink-0" aria-hidden="true" />
+            <h1 className="text-3xl font-extrabold tracking-tight">Task tracker</h1>
+          </div>
+          <ThemeToggle />
         </div>
         <p className="mt-1.5 text-sm text-blue-100">
           {isNew ? 'Create an account to save and track your tasks.' : 'Sign in to view and manage your tasks.'}
@@ -33,9 +37,9 @@ export default function Auth() {
       </div>
 
       <form onSubmit={submit} className="flex flex-col gap-3.5 p-6">
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-ink/80">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-ink/80 dark:text-slate-200">
           <span className="flex items-center gap-1.5">
-            <Mail className="size-4 text-ink/50" aria-hidden="true" />
+            <Mail className="size-4 text-ink/50 dark:text-slate-400" aria-hidden="true" />
             Email
           </span>
           <input
@@ -48,9 +52,9 @@ export default function Auth() {
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-ink/80">
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-ink/80 dark:text-slate-200">
           <span className="flex items-center gap-1.5">
-            <Lock className="size-4 text-ink/50" aria-hidden="true" />
+            <Lock className="size-4 text-ink/50 dark:text-slate-400" aria-hidden="true" />
             Password
           </span>
           <input
@@ -81,13 +85,13 @@ export default function Auth() {
         <button
           type="button"
           onClick={() => { setIsNew(!isNew); setMessage('') }}
-          className="self-center rounded px-2 py-1 text-sm font-medium text-cobalt underline-offset-4 transition hover:underline active:scale-95"
+          className="self-center rounded px-2 py-1 text-sm font-medium text-cobalt underline-offset-4 transition hover:underline active:scale-95 dark:text-blue-400"
         >
           {isNew ? 'I already have an account' : 'Create a new account'}
         </button>
 
         {message && (
-          <p role="status" className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-alert">
+          <p role="status" className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-alert dark:bg-red-950/70 dark:text-red-300">
             {message}
           </p>
         )}
@@ -95,4 +99,3 @@ export default function Auth() {
     </section>
   )
 }
-
