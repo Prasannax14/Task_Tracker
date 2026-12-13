@@ -184,7 +184,147 @@ input {
   @apply outline-2 outline-offset-2 outline-cobalt dark:outline-blue-400;
 }
 
+@keyframes sakura-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0);
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.7);
+  }
+  90% {
+    opacity: var(--petal-opacity, 0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+@keyframes sakura-sway {
+  0% {
+    transform: translate3d(calc(var(--sway, 24px) * -1), 0, 0) rotate(-18deg);
+  }
+  100% {
+    transform: translate3d(var(--sway, 24px), 0, 0) rotate(var(--spin, 220deg));
+  }
+}
+
+.animate-sakura-fall {
+  animation: sakura-fall var(--fall-duration, 15s) linear var(--fall-delay, 0s) infinite;
+}
+
+.animate-sakura-sway {
+  animation: sakura-sway var(--sway-duration, 4.5s) ease-in-out var(--fall-delay, 0s) infinite alternate;
+}
+
+@keyframes firefly-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  50% {
+    transform: translate3d(var(--fx, 18px), var(--fy, -22px), 0) scale(1.15);
+  }
+}
+
+@keyframes firefly-glow {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: var(--f-opacity, 0.9);
+  }
+}
+
+.animate-firefly-float {
+  animation: firefly-float var(--f-duration, 6s) ease-in-out var(--f-delay, 0s) infinite alternate;
+}
+
+.animate-firefly-glow {
+  animation: firefly-glow var(--g-duration, 3.2s) ease-in-out var(--f-delay, 0s) infinite;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: var(--s-min, 0.2);
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: var(--s-max, 0.95);
+    transform: scale(1.15);
+  }
+}
+
+@keyframes shooting-star {
+  0%,
+  78% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-28deg) scaleX(0.4);
+  }
+  82% {
+    opacity: 0.95;
+    transform: translate3d(-90px, 50px, 0) rotate(-28deg) scaleX(1);
+  }
+  92% {
+    opacity: 0;
+    transform: translate3d(-260px, 145px, 0) rotate(-28deg) scaleX(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-260px, 145px, 0) rotate(-28deg) scaleX(0.6);
+  }
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle var(--s-duration, 3.5s) ease-in-out var(--s-delay, 0s) infinite;
+}
+
+.animate-shooting-star {
+  animation: shooting-star 9s ease-in-out 2s infinite;
+}
+
+@keyframes snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0);
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.8);
+  }
+  90% {
+    opacity: var(--snow-opacity, 0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+@keyframes snow-sway {
+  0% {
+    transform: translate3d(calc(var(--snow-sway, 16px) * -1), 0, 0);
+  }
+  100% {
+    transform: translate3d(var(--snow-sway, 16px), 0, 0);
+  }
+}
+
+.animate-snow-fall {
+  animation: snow-fall var(--snow-duration, 14s) linear var(--snow-delay, 0s) infinite;
+}
+
+.animate-snow-sway {
+  animation: snow-sway var(--snow-sway-duration, 4s) ease-in-out var(--snow-delay, 0s) infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .sakura-layer {
+    display: none !important;
+  }
+
   *,
   *::before,
   *::after {

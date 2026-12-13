@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { isConfigured, supabase } from './supabase'
 import Auth from './Auth.jsx'
+import { BackgroundProvider, useBackground } from './BackgroundContext.jsx'
+import BackgroundEffects from './BackgroundEffects.jsx'
 import Tasks from './Tasks.jsx'
 
-export default function App() {
+function AppShell() {
   const [session, setSession] = useState(undefined)
+  const { colorBgClass } = useBackground()
 
   useEffect(() => {
     if (!isConfigured) return
@@ -13,7 +16,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className="animate-gradient relative min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950">
+    <div className={`animate-gradient relative min-h-screen bg-gradient-to-br ${colorBgClass}`}>
       {/* Soft blurred decorative background shapes */}
       <div className="pointer-events-none fixed inset-0 -z-0 overflow-hidden" aria-hidden="true">
         <div className="animate-blob absolute -top-24 -left-20 size-80 rounded-full bg-blue-300/35 blur-3xl dark:bg-blue-500/15" />
@@ -22,6 +25,8 @@ export default function App() {
           style={{ animationDelay: '-7s' }}
         />
       </div>
+
+      <BackgroundEffects />
 
       <main className="relative z-10 mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         {!isConfigured ? (
@@ -43,5 +48,13 @@ export default function App() {
         )}
       </main>
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <BackgroundProvider>
+      <AppShell />
+    </BackgroundProvider>
   )
 }

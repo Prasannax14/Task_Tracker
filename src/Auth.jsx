@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ListTodo, Loader2, Lock, LogIn, Mail, UserPlus } from 'lucide-react'
 import { supabase } from './supabase'
+import PaletteMenu from './PaletteMenu.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 
 export default function Auth() {
@@ -22,14 +23,17 @@ export default function Auth() {
   }
 
   return (
-    <section className="animate-fade-up overflow-hidden rounded-2xl border border-white/60 bg-white/75 shadow-lg ring-1 ring-ink/10 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75 dark:ring-white/10">
-      <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-6 py-6 text-white dark:from-blue-900 dark:via-indigo-900 dark:to-violet-950">
+    <section className="animate-fade-up rounded-2xl border border-white/60 bg-white/75 shadow-lg ring-1 ring-ink/10 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75 dark:ring-white/10">
+      <div className="rounded-t-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-6 py-6 text-white dark:from-blue-900 dark:via-indigo-900 dark:to-violet-950">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <ListTodo className="size-7 shrink-0" aria-hidden="true" />
             <h1 className="text-3xl font-extrabold tracking-tight">Task tracker</h1>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <PaletteMenu />
+            <ThemeToggle />
+          </div>
         </div>
         <p className="mt-1.5 text-sm text-blue-100">
           {isNew ? 'Create an account to save and track your tasks.' : 'Sign in to view and manage your tasks.'}

@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react'
 import { supabase } from './supabase'
+import PaletteMenu from './PaletteMenu.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 
 const NEXT = { todo: 'doing', doing: 'done', done: 'todo' }
@@ -236,7 +237,7 @@ export default function Tasks() {
   return (
     <>
       <header
-        className="animate-fade-up relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 p-5 text-white shadow-lg dark:from-blue-900 dark:via-indigo-900 dark:to-violet-950 sm:p-6"
+        className="animate-fade-up relative z-20 mb-6 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 p-5 text-white shadow-lg dark:from-blue-900 dark:via-indigo-900 dark:to-violet-950 sm:p-6"
         style={{ animationDelay: '0ms' }}
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -313,6 +314,7 @@ export default function Tasks() {
               </span>
             </div>
 
+            <PaletteMenu />
             <ThemeToggle />
 
             <button
