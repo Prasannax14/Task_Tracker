@@ -1,23 +1,33 @@
 import { memo } from 'react'
+import { useBackground } from './BackgroundContext.jsx'
 
 // Generated once at module load so typing or re-renders never restart petals
-const PETALS = Array.from({ length: 20 }, (_, i) => {
+const PETALS = Array.from({ length: 24 }, (_, i) => {
   const dir = i % 2 === 0 ? 1 : -1
   return {
     id: i,
-    left: `${(i * 5 + Math.random() * 4.5).toFixed(2)}%`,
+    left: `${((i * 4.2 + Math.random() * 3.8) % 98).toFixed(2)}%`,
     size: Math.round(10 + Math.random() * 8),
-    fallDuration: `${(12 + Math.random() * 9).toFixed(2)}s`,
-    swayDuration: `${(3.6 + Math.random() * 2.6).toFixed(2)}s`,
+    fallSec: 12 + Math.random() * 9,
+    swaySec: 3.6 + Math.random() * 2.6,
     delay: `${(-Math.random() * 18).toFixed(2)}s`,
     sway: `${Math.round((16 + Math.random() * 24) * dir)}px`,
     spin: `${Math.round((160 + Math.random() * 180) * dir)}deg`,
-    opacity: (0.45 + Math.random() * 0.4).toFixed(2),
+    opacity: 0.45 + Math.random() * 0.4,
     variant: i % 2,
   }
 })
 
+const LIMIT = { low: 10, medium: 18, high: 24 }
+const OPACITY_MULT = { low: 0.72, medium: 1, high: 1.15 }
+
 function SakuraBackground() {
+  const { intensity, speed } = useBackground()
+  const speedMult = speed === 'slow' ? 1.65 : 1
+  const opMult = OPACITY_MULT[intensity] ?? 1
+  const activePetals = PETALS.slice(0, LIMIT[intensity] ?? 18)
+  const mobileCap = Math.ceil(activePetals.length / 2)
+
   return (
     <div
       className="sakura-layer motion-reduce:hidden pointer-events-none fixed inset-0 z-0 overflow-hidden"
@@ -29,15 +39,15 @@ function SakuraBackground() {
         <div className="absolute top-6 right-8 size-28 rounded-full bg-slate-100/10 blur-xl" />
       </div>
 
-      {PETALS.map((p, idx) => (
+      {activePetals.map((p, idx) => (
         <span
           key={p.id}
-          className={`animate-sakura-fall absolute top-0 ${idx >= 10 ? 'hidden md:block' : 'block'}`}
+          className={`animate-sakura-fall absolute top-0 ${idx >= mobileCap ? 'hidden md:block' : 'block'}`}
           style={{
             left: p.left,
-            '--fall-duration': p.fallDuration,
+            '--fall-duration': `${(p.fallSec * speedMult).toFixed(2)}s`,
             '--fall-delay': p.delay,
-            '--petal-opacity': p.opacity,
+            '--petal-opacity': Math.min(0.95, p.opacity * opMult).toFixed(2),
           }}
         >
           <span
@@ -49,7 +59,7 @@ function SakuraBackground() {
             style={{
               width: `${p.size}px`,
               height: `${p.size}px`,
-              '--sway-duration': p.swayDuration,
+              '--sway-duration': `${(p.swaySec * speedMult).toFixed(2)}s`,
               '--fall-delay': p.delay,
               '--sway': p.sway,
               '--spin': p.spin,
