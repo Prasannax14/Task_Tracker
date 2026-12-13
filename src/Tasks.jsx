@@ -331,7 +331,7 @@ export default function Tasks() {
 
       <form
         onSubmit={add}
-        className="animate-fade-up flex flex-col gap-2 rounded-2xl border border-white/60 bg-white/70 p-3.5 shadow-sm ring-1 ring-ink/10 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75 dark:ring-white/10 sm:flex-row sm:flex-wrap sm:items-center"
+        className="animate-fade-up flex flex-col gap-2.5 rounded-2xl border border-white/60 bg-white/70 p-3.5 shadow-sm ring-1 ring-ink/10 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75 dark:ring-white/10 sm:flex-row sm:flex-wrap sm:items-end"
         style={{ animationDelay: '80ms' }}
       >
         <input
@@ -342,8 +342,13 @@ export default function Tasks() {
           aria-label="Task"
           className="min-w-0 flex-1"
         />
-        <div className="flex gap-2">
-          <input name="due_date" type="date" aria-label="Due date" className="flex-1 sm:flex-initial" />
+        <div className="flex flex-wrap items-end gap-2">
+          <label className="flex min-w-36 flex-1 flex-col gap-1 sm:flex-initial">
+            <span className="text-xs font-medium text-ink/70 dark:text-slate-300">
+              Due date (optional)
+            </span>
+            <input name="due_date" type="date" aria-label="Due date (optional)" className="w-full sm:w-auto" />
+          </label>
           <button
             disabled={busy || adding}
             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 font-semibold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:brightness-105 active:translate-y-0 active:scale-95 disabled:opacity-50"
