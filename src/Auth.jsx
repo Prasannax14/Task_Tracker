@@ -24,7 +24,10 @@ export default function Auth() {
 
   return (
     <section className="animate-fade-up rounded-2xl border border-white/60 bg-white/75 shadow-lg ring-1 ring-ink/10 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75 dark:ring-white/10">
-      <div className="rounded-t-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-6 py-6 text-white dark:from-blue-900 dark:via-indigo-900 dark:to-violet-950">
+      <div
+        className="rounded-t-2xl px-6 py-6 text-white"
+        style={{ backgroundImage: 'linear-gradient(135deg, var(--accent-from), var(--accent-via), var(--accent-to))' }}
+      >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <ListTodo className="size-7 shrink-0" aria-hidden="true" />
@@ -74,7 +77,8 @@ export default function Auth() {
 
         <button
           disabled={busy}
-          className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 font-semibold text-white shadow-sm transition hover:brightness-105 active:scale-[0.98] disabled:opacity-50"
+          style={{ backgroundImage: 'linear-gradient(90deg, var(--accent-from), var(--accent-to))' }}
+          className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-semibold text-white shadow-sm transition hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
         >
           {busy ? (
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />

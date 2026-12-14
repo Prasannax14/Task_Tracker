@@ -39,6 +39,8 @@ export default function PaletteMenu() {
     setAnimation,
     color,
     setColor,
+    matchColors,
+    setMatchColors,
     intensity,
     setIntensity,
     speed,
@@ -157,9 +159,14 @@ export default function PaletteMenu() {
                       disabled={disabled}
                       onClick={() => setAnimation(item.id)}
                       aria-pressed={selected}
+                      style={
+                        selected
+                          ? { borderColor: 'var(--accent-solid)', color: 'var(--accent-solid)' }
+                          : undefined
+                      }
                       className={`relative flex flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-center text-[11px] font-medium transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 ${
                         selected
-                          ? 'border-cobalt bg-blue-50 text-cobalt ring-1 ring-cobalt dark:border-blue-400 dark:bg-blue-950/70 dark:text-blue-300 dark:ring-blue-400'
+                          ? 'bg-slate-100/90 ring-1 ring-current dark:bg-slate-800/90'
                           : 'border-ink/10 bg-slate-50/80 text-ink/80 hover:bg-slate-100 dark:border-white/10 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-800'
                       }`}
                     >
@@ -177,9 +184,31 @@ export default function PaletteMenu() {
             </div>
 
             <div className="mt-4">
-              <p className="mb-2 text-xs font-semibold tracking-wider text-ink/60 uppercase dark:text-slate-400">
-                Colour
-              </p>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-xs font-semibold tracking-wider text-ink/60 uppercase dark:text-slate-400">
+                  Colour
+                </p>
+                <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-ink/80 dark:text-slate-200">
+                  <span>Match colours</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={matchColors}
+                    aria-label="Match colours"
+                    onClick={() => setMatchColors(!matchColors)}
+                    style={matchColors ? { backgroundColor: 'var(--accent-solid)' } : undefined}
+                    className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                      matchColors ? '' : 'bg-slate-300 dark:bg-slate-700'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block size-3.5 rounded-full bg-white shadow-xs transition-transform ${
+                        matchColors ? 'translate-x-4.5' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                </label>
+              </div>
               <div className="flex flex-wrap gap-2">
                 {BG_COLORS.map((c) => {
                   const selected = color === c.id
@@ -191,9 +220,10 @@ export default function PaletteMenu() {
                       aria-pressed={selected}
                       aria-label={c.label}
                       title={c.label}
+                      style={selected ? { '--tw-ring-color': 'var(--accent-focus)' } : undefined}
                       className={`relative flex size-8 items-center justify-center rounded-full bg-gradient-to-br ${c.swatch} shadow-xs transition hover:scale-105 active:scale-95 ${
                         selected
-                          ? 'ring-2 ring-cobalt ring-offset-2 ring-offset-white dark:ring-blue-400 dark:ring-offset-slate-900'
+                          ? 'ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900'
                           : 'ring-1 ring-black/15 dark:ring-white/20'
                       }`}
                     >
@@ -262,7 +292,8 @@ export default function PaletteMenu() {
               <button
                 type="button"
                 onClick={surpriseMe}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-cobalt/10 px-3 py-1.5 text-xs font-semibold text-cobalt transition hover:bg-cobalt/15 active:scale-95 dark:bg-blue-500/15 dark:text-blue-300 dark:hover:bg-blue-500/25"
+                style={{ backgroundColor: 'var(--accent-solid)' }}
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-110 active:scale-95"
               >
                 <Shuffle className="size-3.5" aria-hidden="true" />
                 Surprise me

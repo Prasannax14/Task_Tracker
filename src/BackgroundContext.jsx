@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from 'react'
 
 export const ANIMATIONS = [
   { id: 'none', label: 'None' },
@@ -11,6 +11,17 @@ export const ANIMATIONS = [
   { id: 'leaves', label: 'Autumn leaves' },
   { id: 'aurora', label: 'Aurora' },
 ]
+
+export const MATCHED_COLOR = {
+  sakura: 'rose',
+  fireflies: 'forest',
+  starry: 'navy',
+  snow: 'ocean',
+  bubbles: 'ocean',
+  rain: 'charcoal',
+  leaves: 'sunset',
+  aurora: 'violet',
+}
 
 export const BG_COLORS = [
   {
@@ -84,9 +95,20 @@ function readStored(key, list, fallback) {
   return fallback
 }
 
+function readStoredBool(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key)
+    if (saved === 'true') return true
+    if (saved === 'false') return false
+  } catch {
+    // Ignore storage errors
+  }
+  return fallback
+}
+
 function saveStored(key, value) {
   try {
-    localStorage.setItem(key, value)
+    localStorage.setItem(key, String(value))
   } catch {
     // Ignore storage errors
   }
@@ -94,10 +116,17 @@ function saveStored(key, value) {
 
 export function BackgroundProvider({ children }) {
   const [reducedMotion, setReducedMotion] = useState(getPrefersReducedMotion)
+  const [matchColors, setMatchColorsState] = useState(() => readStoredBool('bg-match-colors', true))
   const [animation, setAnimationState] = useState(() =>
     getPrefersReducedMotion() ? 'none' : readStored('bg-animation', ANIMATIONS, 'sakura'),
   )
-  const [color, setColorState] = useState(() => readStored('bg-color', BG_COLORS, 'navy'))
+  const [color, setColorState] = useState(() => {
+    const initialAnim = getPrefersReducedMotion() ? 'none' : readStored('bg-animation', ANIMATIONS, 'sakura')
+    const initialMatch = readStoredBool('bg-match-colors', true)
+    const savedColor = readStored('bg-color', BG_COLORS, null)
+    if (savedColor) return savedColor
+    return initialMatch && MATCHED_COLOR[initialAnim] ? MATCHED_COLOR[initialAnim] : 'navy'
+  })
   const [intensity, setIntensityState] = useState(() => readStored('bg-intensity', INTENSITIES, 'medium'))
   const [speed, setSpeedState] = useState(() => readStored('bg-speed', SPEEDS, 'normal'))
 
@@ -111,6 +140,13 @@ export function BackgroundProvider({ children }) {
     return () => media.removeEventListener('change', handleChange)
   }, [])
 
+  const activeAnimation = reducedMotion ? 'none' : animation
+  const activeColor = BG_COLORS.find((c) => c.id === color) ?? BG_COLORS[0]
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.bgColor = activeColor.id
+  }, [activeColor.id])
+
   function setAnimation(next) {
     if (reducedMotion) {
       setAnimationState('none')
@@ -118,11 +154,28 @@ export function BackgroundProvider({ children }) {
     }
     setAnimationState(next)
     saveStored('bg-animation', next)
+    if (matchColors && MATCHED_COLOR[next]) {
+      const matched = MATCHED_COLOR[next]
+      setColorState(matched)
+      saveStored('bg-color', matched)
+    }
   }
 
   function setColor(next) {
     setColorState(next)
     saveStored('bg-color', next)
+    setMatchColorsState(false)
+    saveStored('bg-match-colors', false)
+  }
+
+  function setMatchColors(next) {
+    setMatchColorsState(next)
+    saveStored('bg-match-colors', next)
+    if (next && MATCHED_COLOR[activeAnimation]) {
+      const matched = MATCHED_COLOR[activeAnimation]
+      setColorState(matched)
+      saveStored('bg-color', matched)
+    }
   }
 
   function setIntensity(next) {
@@ -136,24 +189,40 @@ export function BackgroundProvider({ children }) {
   }
 
   function surpriseMe() {
-    const randomColor = BG_COLORS[Math.floor(Math.random() * BG_COLORS.length)].id
-    setColor(randomColor)
-    if (!reducedMotion) {
-      const activePool = ANIMATIONS.filter((a) => a.id !== 'none')
-      const randomAnim = activePool[Math.floor(Math.random() * activePool.length)].id
-      setAnimation(randomAnim)
+    if (reducedMotion) {
+      const randomColor = BG_COLORS[Math.floor(Math.random() * BG_COLORS.length)].id
+      setColorState(randomColor)
+      saveStored('bg-color', randomColor)
+      return
     }
+
+    const activePool = ANIMATIONS.filter((a) => a.id !== 'none')
+    const randomAnim = activePool[Math.floor(Math.random() * activePool.length)].id
+    setAnimationState(randomAnim)
+    saveStored('bg-animation', randomAnim)
+
+    const nextColor =
+      matchColors && MATCHED_COLOR[randomAnim]
+        ? MATCHED_COLOR[randomAnim]
+        : BG_COLORS[Math.floor(Math.random() * BG_COLORS.length)].id
+    setColorState(nextColor)
+    saveStored('bg-color', nextColor)
   }
 
   function resetBackground() {
-    setColor('navy')
-    setIntensity('medium')
-    setSpeed('normal')
-    setAnimation(reducedMotion ? 'none' : 'sakura')
+    const defaultAnim = reducedMotion ? 'none' : 'sakura'
+    const defaultColor = MATCHED_COLOR[defaultAnim] ?? 'navy'
+    setMatchColorsState(true)
+    saveStored('bg-match-colors', true)
+    setAnimationState(defaultAnim)
+    saveStored('bg-animation', defaultAnim)
+    setColorState(defaultColor)
+    saveStored('bg-color', defaultColor)
+    setIntensityState('medium')
+    saveStored('bg-intensity', 'medium')
+    setSpeedState('normal')
+    saveStored('bg-speed', 'normal')
   }
-
-  const activeAnimation = reducedMotion ? 'none' : animation
-  const activeColor = BG_COLORS.find((c) => c.id === color) ?? BG_COLORS[0]
 
   return (
     <BackgroundContext.Provider
@@ -163,6 +232,8 @@ export function BackgroundProvider({ children }) {
         color: activeColor.id,
         colorBgClass: activeColor.bgClass,
         setColor,
+        matchColors,
+        setMatchColors,
         intensity,
         setIntensity,
         speed,

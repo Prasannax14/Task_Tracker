@@ -237,8 +237,11 @@ export default function Tasks() {
   return (
     <>
       <header
-        className="animate-fade-up relative z-20 mb-6 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 p-5 text-white shadow-lg dark:from-blue-900 dark:via-indigo-900 dark:to-violet-950 sm:p-6"
-        style={{ animationDelay: '0ms' }}
+        className="animate-fade-up relative z-20 mb-6 rounded-2xl p-5 text-white shadow-lg sm:p-6"
+        style={{
+          animationDelay: '0ms',
+          backgroundImage: 'linear-gradient(135deg, var(--accent-from), var(--accent-via), var(--accent-to))',
+        }}
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
@@ -298,12 +301,12 @@ export default function Tasks() {
                   cy="30"
                   r={ringRadius}
                   fill="none"
-                  stroke="currentColor"
+                  stroke="var(--accent-ring)"
                   strokeWidth="5"
                   strokeLinecap="round"
                   strokeDasharray={ringCircumference}
                   strokeDashoffset={ringOffset}
-                  className="text-white transition-[stroke-dashoffset] duration-500 ease-out"
+                  className="transition-[stroke-dashoffset] duration-500 ease-out"
                 />
               </svg>
               <span
@@ -351,7 +354,8 @@ export default function Tasks() {
           </label>
           <button
             disabled={busy || adding}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 font-semibold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:brightness-105 active:translate-y-0 active:scale-95 disabled:opacity-50"
+            style={{ backgroundImage: 'linear-gradient(90deg, var(--accent-from), var(--accent-to))' }}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-4 py-2 font-semibold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:brightness-110 active:translate-y-0 active:scale-95 disabled:opacity-50"
           >
             {adding ? (
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -372,8 +376,8 @@ export default function Tasks() {
         {pillStyle && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute rounded-full bg-ink shadow-xs transition-all duration-200 ease-out dark:bg-blue-600"
-            style={pillStyle}
+            className="pointer-events-none absolute rounded-full shadow-xs transition-all duration-200 ease-out"
+            style={{ ...pillStyle, backgroundColor: 'var(--accent-solid)' }}
           />
         )}
         {Object.entries(LABEL).map(([key, label]) => {
